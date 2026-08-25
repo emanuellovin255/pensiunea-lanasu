@@ -1,0 +1,546 @@
+/* ==========================================================================
+   Pensiunea LA NAȘU — Focșani
+   Foaie de stil principală
+   Paletă derivată din fotografiile pensiunii.
+   ========================================================================== */
+
+/* --- 1. Variabile ------------------------------------------------------- */
+:root {
+  --caramiziu:    #7A2318;
+  --caramiziu-cl: #96311F;
+  --teracota:     #B4472C;
+  --lemn:         #6B5B4E;
+  --lemn-deschis: #A08E7E;
+  --crem:         #F7F3EC;
+  --crem-inchis:  #EDE5D8;
+  --carbune:      #1F1B18;
+  --carbune-moale:#4A423C;
+  --salvie:       #6B7A5E;
+  --alb:          #FFFFFF;
+
+  --font-titlu: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-text:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --sp-1: .25rem; --sp-2: .5rem;  --sp-3: .75rem; --sp-4: 1rem;
+  --sp-5: 1.5rem; --sp-6: 2rem;   --sp-7: 3rem;   --sp-8: 4rem;
+  --sp-9: 6rem;
+
+  --raza-s: 6px; --raza-m: 12px; --raza-l: 20px; --raza-xl: 28px;
+
+  --umbra-s: 0 1px 3px rgba(31,27,24,.08), 0 1px 2px rgba(31,27,24,.06);
+  --umbra-m: 0 4px 16px rgba(31,27,24,.10), 0 2px 6px rgba(31,27,24,.06);
+  --umbra-l: 0 12px 40px rgba(31,27,24,.14), 0 4px 12px rgba(31,27,24,.08);
+
+  --container: 1180px;
+  --tranzitie: 220ms cubic-bezier(.4,0,.2,1);
+}
+
+/* --- 2. Reset ----------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--carbune-moale);
+  background: var(--crem);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img, picture, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--caramiziu); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 3px solid var(--teracota);
+  outline-offset: 3px;
+  border-radius: var(--raza-s);
+}
+
+/* --- 3. Tipografie ------------------------------------------------------ */
+h1, h2, h3, h4 {
+  font-family: var(--font-titlu);
+  color: var(--carbune);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+h1 { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem); }
+h2 { font-size: clamp(1.75rem, 1.25rem + 2.1vw, 2.75rem); }
+h3 { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.6rem); }
+h4 { font-size: 1.125rem; }
+
+p { max-width: 68ch; }
+strong { color: var(--carbune); font-weight: 600; }
+
+.eyebrow {
+  font-family: var(--font-text);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--teracota);
+  margin-bottom: var(--sp-3);
+}
+
+.lead { font-size: 1.1875rem; line-height: 1.65; color: var(--carbune-moale); }
+
+/* --- 4. Layout ---------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--sp-5);
+}
+.sectiune { padding-block: clamp(3.5rem, 2rem + 6vw, 6.5rem); }
+.sectiune--crem { background: var(--crem-inchis); }
+.sectiune--inchis { background: var(--carbune); color: rgba(255,255,255,.78); }
+.sectiune--inchis h2, .sectiune--inchis h3 { color: var(--alb); }
+
+.antet-sectiune { max-width: 46rem; margin-bottom: var(--sp-7); }
+.antet-sectiune--centrat { margin-inline: auto; text-align: center; }
+.antet-sectiune--centrat p { margin-inline: auto; }
+.antet-sectiune h2 + p { margin-top: var(--sp-4); }
+
+.grid { display: grid; gap: var(--sp-5); }
+@media (min-width: 640px)  { .grid--2 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px)  { .grid--3 { grid-template-columns: repeat(3, 1fr); }
+                             .grid--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .grid--4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* --- 5. Butoane --------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: .85rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--tranzitie), color var(--tranzitie),
+              border-color var(--tranzitie), transform var(--tranzitie),
+              box-shadow var(--tranzitie);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn--principal { background: var(--caramiziu); color: var(--alb); box-shadow: var(--umbra-m); }
+.btn--principal:hover { background: var(--teracota); box-shadow: var(--umbra-l); }
+
+.btn--secundar { background: transparent; color: var(--caramiziu); border-color: var(--caramiziu); }
+.btn--secundar:hover { background: var(--caramiziu); color: var(--alb); }
+
+.btn--alb { background: var(--alb); color: var(--caramiziu); box-shadow: var(--umbra-m); }
+.btn--alb:hover { background: var(--crem-inchis); }
+
+.btn--contur-alb { background: rgba(255,255,255,.08); color: var(--alb); border-color: rgba(255,255,255,.5); backdrop-filter: blur(6px); }
+.btn--contur-alb:hover { background: var(--alb); color: var(--caramiziu); border-color: var(--alb); }
+
+.btn--whatsapp { background: #25D366; color: #04310F; }
+.btn--whatsapp:hover { background: #1FBA57; }
+
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.grup-butoane { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+/* --- 6. Antet ----------------------------------------------------------- */
+.antet {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,243,236,.88);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid rgba(107,91,78,.14);
+  transition: box-shadow var(--tranzitie), background var(--tranzitie);
+}
+.antet.este-lipit { box-shadow: var(--umbra-m); background: rgba(247,243,236,.96); }
+.antet__interior { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5); min-height: 76px; }
+
+.sigla { display: flex; align-items: center; gap: .7rem; text-decoration: none; flex: none; }
+.sigla__semn { width: 38px; height: 38px; flex: none; }
+.sigla__text { display: flex; flex-direction: column; line-height: 1.05; }
+.sigla__mic { font-size: .6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lemn); font-weight: 600; }
+.sigla__mare { font-family: var(--font-titlu); font-size: 1.3rem; font-weight: 700; color: var(--caramiziu); letter-spacing: .01em; }
+
+.nav__lista { display: flex; align-items: center; gap: var(--sp-2); list-style: none; padding: 0; margin: 0; }
+.nav__link {
+  display: block; padding: .55rem .9rem; border-radius: var(--raza-s);
+  color: var(--carbune-moale); text-decoration: none; font-weight: 500; font-size: .9688rem;
+  transition: color var(--tranzitie), background var(--tranzitie);
+}
+.nav__link:hover { color: var(--caramiziu); background: rgba(122,35,24,.07); }
+.nav__link[aria-current="page"] { color: var(--caramiziu); font-weight: 600; }
+
+.antet__actiuni { display: flex; align-items: center; gap: var(--sp-3); flex: none; }
+.antet__telefon {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-weight: 700; color: var(--caramiziu); text-decoration: none; white-space: nowrap;
+}
+.antet__telefon svg { width: 1.05em; height: 1.05em; }
+.antet__telefon:hover { color: var(--teracota); }
+
+.meniu-buton {
+  display: none; width: 46px; height: 46px; padding: 0;
+  background: transparent; border: 1px solid rgba(107,91,78,.28);
+  border-radius: var(--raza-s); cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.meniu-buton__bare, .meniu-buton__bare::before, .meniu-buton__bare::after {
+  display: block; width: 20px; height: 2px; background: var(--carbune);
+  border-radius: 2px; transition: transform var(--tranzitie), opacity var(--tranzitie);
+}
+.meniu-buton__bare::before, .meniu-buton__bare::after { content: ""; position: absolute; }
+.meniu-buton__bare::before { transform: translateY(-6px); }
+.meniu-buton__bare::after  { transform: translateY(6px); }
+.meniu-buton[aria-expanded="true"] .meniu-buton__bare { background: transparent; }
+.meniu-buton[aria-expanded="true"] .meniu-buton__bare::before { transform: rotate(45deg); }
+.meniu-buton[aria-expanded="true"] .meniu-buton__bare::after  { transform: rotate(-45deg); }
+
+@media (max-width: 899px) {
+  .meniu-buton { display: inline-flex; position: relative; }
+  .antet__telefon span { display: none; }
+  .nav {
+    position: fixed; inset: 76px 0 auto 0;
+    background: var(--crem);
+    border-bottom: 1px solid rgba(107,91,78,.16);
+    box-shadow: var(--umbra-l);
+    padding: var(--sp-4) var(--sp-5) var(--sp-6);
+    transform: translateY(-12px); opacity: 0; visibility: hidden;
+    transition: transform var(--tranzitie), opacity var(--tranzitie), visibility var(--tranzitie);
+  }
+  .nav.este-deschis { transform: translateY(0); opacity: 1; visibility: visible; }
+  .nav__lista { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav__link { padding: .9rem .5rem; border-bottom: 1px solid rgba(107,91,78,.1); font-size: 1.05rem; }
+}
+
+/* --- 7. Hero ------------------------------------------------------------ */
+.hero { position: relative; display: grid; align-items: end; min-height: min(88vh, 760px); overflow: hidden; }
+.hero--compact { min-height: min(52vh, 440px); }
+
+.hero__media { position: absolute; inset: 0; z-index: 0; }
+.hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.hero__media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(20,12,8,.86) 0%, rgba(20,12,8,.52) 38%, rgba(20,12,8,.22) 68%, rgba(20,12,8,.34) 100%),
+    linear-gradient(105deg, rgba(122,35,24,.34) 0%, rgba(122,35,24,0) 62%);
+}
+
+.hero__continut { position: relative; z-index: 1; padding-block: var(--sp-8) var(--sp-7); color: rgba(255,255,255,.9); }
+.hero__continut h1 { color: var(--alb); text-shadow: 0 2px 24px rgba(0,0,0,.4); max-width: 20ch; }
+.hero__continut p { color: rgba(255,255,255,.9); text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.hero .eyebrow { color: #F0BFA8; }
+.hero__descriere { margin-top: var(--sp-4); font-size: 1.1875rem; max-width: 52ch; }
+.hero__butoane { margin-top: var(--sp-6); }
+
+.hero__telefon {
+  display: inline-flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+  margin-top: var(--sp-5); color: var(--alb); text-decoration: none;
+}
+.hero__telefon-eticheta { font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.hero__telefon-numar { font-family: var(--font-titlu); font-size: clamp(1.6rem,1.2rem+1.6vw,2.2rem); font-weight: 700; }
+.hero__telefon:hover .hero__telefon-numar { color: #F0BFA8; }
+
+/* --- 8. Bandă argumente ------------------------------------------------- */
+.argumente { background: var(--alb); border-bottom: 1px solid rgba(107,91,78,.12); }
+.argumente__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: rgba(107,91,78,.14); }
+@media (min-width: 900px) { .argumente__grid { grid-template-columns: repeat(4,1fr); } }
+.argument { background: var(--alb); padding: var(--sp-6) var(--sp-4); text-align: center; }
+.argument svg { width: 30px; height: 30px; margin: 0 auto var(--sp-3); color: var(--caramiziu); }
+.argument__titlu { font-family: var(--font-titlu); font-size: 1.55rem; font-weight: 700; color: var(--carbune); line-height: 1.1; }
+.argument__text { font-size: .9375rem; color: var(--lemn); margin-top: var(--sp-1); }
+
+/* --- 9. Carduri --------------------------------------------------------- */
+.card {
+  display: flex; flex-direction: column;
+  background: var(--alb); border-radius: var(--raza-l); overflow: hidden;
+  box-shadow: var(--umbra-s);
+  transition: transform var(--tranzitie), box-shadow var(--tranzitie);
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--umbra-l); }
+.card__media { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--crem-inchis); }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.4,0,.2,1); }
+.card:hover .card__media img { transform: scale(1.05); }
+.card__eticheta {
+  position: absolute; top: var(--sp-3); left: var(--sp-3);
+  background: rgba(255,255,255,.94); color: var(--caramiziu);
+  padding: .3rem .8rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: var(--umbra-s);
+}
+.card__corp { padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-3); flex: 1; }
+.card__corp p { font-size: .9688rem; }
+.card__subsol { margin-top: auto; padding-top: var(--sp-2); }
+
+/* --- 10. Listă dotări --------------------------------------------------- */
+.dotari { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+.dotari li { display: flex; align-items: flex-start; gap: .6rem; font-size: .9688rem; }
+.dotari li::before {
+  content: ""; flex: none; width: 18px; height: 18px; margin-top: .22em;
+  background: var(--salvie);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M7.6 14.2 3.4 10l1.4-1.4 2.8 2.8 7.6-7.6L16.6 5z"/></svg>') center/contain no-repeat;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M7.6 14.2 3.4 10l1.4-1.4 2.8 2.8 7.6-7.6L16.6 5z"/></svg>') center/contain no-repeat;
+}
+.dotari--doua { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .dotari--doua { grid-template-columns: repeat(2,1fr); } }
+
+/* --- 11. Bloc text + imagine -------------------------------------------- */
+.duo { display: grid; gap: var(--sp-6); align-items: center; }
+@media (min-width: 900px) {
+  .duo { grid-template-columns: 1fr 1fr; gap: var(--sp-8); }
+  .duo--inversat .duo__media { order: 2; }
+}
+.duo__media { border-radius: var(--raza-l); overflow: hidden; box-shadow: var(--umbra-m); }
+.duo__media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.duo__continut > * + * { margin-top: var(--sp-4); }
+
+.duo__media--stivuit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); box-shadow: none; border-radius: 0; }
+.duo__media--stivuit img { border-radius: var(--raza-m); box-shadow: var(--umbra-m); }
+.duo__media--stivuit img:first-child { aspect-ratio: 3/4; grid-row: span 2; }
+.duo__media--stivuit img:not(:first-child) { aspect-ratio: 4/3; }
+
+/* --- 12. Facilități ----------------------------------------------------- */
+.facilitate {
+  background: var(--alb); border-radius: var(--raza-m); padding: var(--sp-5);
+  border: 1px solid rgba(107,91,78,.12);
+  transition: border-color var(--tranzitie), box-shadow var(--tranzitie), transform var(--tranzitie);
+}
+.facilitate:hover { border-color: rgba(122,35,24,.3); box-shadow: var(--umbra-m); transform: translateY(-3px); }
+.facilitate__icon {
+  width: 46px; height: 46px; border-radius: var(--raza-s); margin-bottom: var(--sp-4);
+  display: grid; place-items: center;
+  background: rgba(122,35,24,.08); color: var(--caramiziu);
+}
+.facilitate__icon svg { width: 24px; height: 24px; }
+.facilitate h3 { font-size: 1.15rem; margin-bottom: var(--sp-2); }
+.facilitate p { font-size: .9375rem; margin: 0; }
+
+/* --- 13. Galerie -------------------------------------------------------- */
+.filtre { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; margin-bottom: var(--sp-6); }
+.filtru {
+  padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid rgba(107,91,78,.3);
+  color: var(--carbune-moale); font-size: .9375rem; font-weight: 500;
+  transition: all var(--tranzitie);
+}
+.filtru:hover { border-color: var(--caramiziu); color: var(--caramiziu); }
+.filtru[aria-pressed="true"] { background: var(--caramiziu); border-color: var(--caramiziu); color: var(--alb); font-weight: 600; }
+
+.galerie { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--sp-3); }
+@media (min-width: 700px)  { .galerie { grid-template-columns: repeat(3,1fr); gap: var(--sp-4); } }
+@media (min-width: 1000px) { .galerie { grid-template-columns: repeat(4,1fr); } }
+
+.galerie__item {
+  position: relative; display: block; padding: 0; border: 0; cursor: zoom-in;
+  border-radius: var(--raza-m); overflow: hidden; background: var(--crem-inchis);
+  aspect-ratio: 1; box-shadow: var(--umbra-s);
+  transition: transform var(--tranzitie), box-shadow var(--tranzitie), opacity 300ms;
+}
+.galerie__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.4,0,.2,1); }
+.galerie__item:hover { box-shadow: var(--umbra-l); }
+.galerie__item:hover img { transform: scale(1.07); }
+.galerie__item::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(to top, rgba(122,35,24,.55), rgba(122,35,24,0) 55%);
+  transition: opacity var(--tranzitie);
+}
+.galerie__item:hover::after { opacity: 1; }
+.galerie__item[hidden] { display: none; }
+.galerie__item--lat { grid-column: span 2; aspect-ratio: 2/1; }
+@media (max-width: 699px) { .galerie__item--lat { grid-column: span 2; aspect-ratio: 3/2; } }
+
+/* --- 14. Lightbox ------------------------------------------------------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  background: rgba(16,10,7,.94);
+  padding: var(--sp-5);
+  opacity: 0; visibility: hidden;
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+.lightbox.este-deschis { opacity: 1; visibility: visible; }
+.lightbox__imagine {
+  max-width: min(1200px, 94vw); max-height: 84vh;
+  width: auto; height: auto; object-fit: contain;
+  border-radius: var(--raza-m); box-shadow: 0 24px 80px rgba(0,0,0,.6);
+}
+.lightbox__legenda {
+  position: absolute; bottom: var(--sp-5); left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,.85); font-size: .9375rem; text-align: center;
+  background: rgba(0,0,0,.4); padding: .4rem 1rem; border-radius: 999px; backdrop-filter: blur(6px);
+}
+.lightbox__buton {
+  position: absolute; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.24);
+  color: var(--alb); backdrop-filter: blur(8px);
+  transition: background var(--tranzitie), transform var(--tranzitie);
+}
+.lightbox__buton:hover { background: rgba(255,255,255,.26); transform: scale(1.08); }
+.lightbox__buton svg { width: 24px; height: 24px; }
+.lightbox__inchide { top: var(--sp-5); right: var(--sp-5); }
+.lightbox__prev { left: var(--sp-5); top: 50%; margin-top: -26px; }
+.lightbox__next { right: var(--sp-5); top: 50%; margin-top: -26px; }
+@media (max-width: 640px) {
+  .lightbox__prev { left: var(--sp-3); }
+  .lightbox__next { right: var(--sp-3); }
+  .lightbox__buton { width: 44px; height: 44px; }
+}
+
+/* --- 15. Contact / formular --------------------------------------------- */
+.contact-grid { display: grid; gap: var(--sp-7); }
+@media (min-width: 980px) { .contact-grid { grid-template-columns: 1fr 1.1fr; gap: var(--sp-8); } }
+
+.info-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-5); }
+.info-item { display: flex; gap: var(--sp-4); align-items: flex-start; }
+.info-item__icon {
+  flex: none; width: 44px; height: 44px; border-radius: var(--raza-s);
+  display: grid; place-items: center;
+  background: rgba(122,35,24,.08); color: var(--caramiziu);
+}
+.info-item__icon svg { width: 22px; height: 22px; }
+.info-item__eticheta { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lemn); }
+.info-item__valoare { font-size: 1.0625rem; color: var(--carbune); font-weight: 500; }
+.info-item__valoare a { text-decoration: none; }
+.info-item__valoare a:hover { text-decoration: underline; }
+
+.formular {
+  background: var(--alb); border-radius: var(--raza-l);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  box-shadow: var(--umbra-m); border: 1px solid rgba(107,91,78,.1);
+}
+.formular__grid { display: grid; gap: var(--sp-4); }
+@media (min-width: 560px) { .formular__grid--doua { grid-template-columns: repeat(2,1fr); } }
+
+.camp { display: flex; flex-direction: column; gap: var(--sp-2); }
+.camp label { font-size: .875rem; font-weight: 600; color: var(--carbune); }
+.camp label .necesar { color: var(--teracota); }
+.camp input, .camp select, .camp textarea {
+  padding: .8rem .95rem;
+  border: 1px solid rgba(107,91,78,.3);
+  border-radius: var(--raza-s);
+  background: var(--crem);
+  font-size: 1rem;
+  transition: border-color var(--tranzitie), box-shadow var(--tranzitie), background var(--tranzitie);
+}
+.camp input:focus, .camp select:focus, .camp textarea:focus {
+  outline: none; border-color: var(--caramiziu); background: var(--alb);
+  box-shadow: 0 0 0 3px rgba(122,35,24,.12);
+}
+.camp textarea { resize: vertical; min-height: 118px; }
+.camp__eroare { font-size: .8125rem; color: var(--teracota); font-weight: 500; min-height: 1.2em; }
+.camp input[aria-invalid="true"], .camp textarea[aria-invalid="true"] { border-color: var(--teracota); }
+
+.formular__nota { font-size: .875rem; color: var(--lemn); margin-top: var(--sp-4); }
+.formular__raspuns {
+  margin-top: var(--sp-4); padding: var(--sp-4); border-radius: var(--raza-m);
+  font-size: .9375rem; display: none;
+}
+.formular__raspuns.este-vizibil { display: block; }
+.formular__raspuns--succes { background: rgba(107,122,94,.14); color: #3D4A32; border: 1px solid rgba(107,122,94,.35); }
+.formular__raspuns--eroare { background: rgba(180,71,44,.1); color: #8A2F19; border: 1px solid rgba(180,71,44,.32); }
+.formular__raspuns a { color: inherit; font-weight: 700; }
+
+.harta { border-radius: var(--raza-l); overflow: hidden; box-shadow: var(--umbra-m); border: 1px solid rgba(107,91,78,.12); }
+.harta iframe { display: block; width: 100%; height: 420px; border: 0; }
+
+/* --- 16. CTA ------------------------------------------------------------ */
+.cta { position: relative; overflow: hidden; background: var(--caramiziu); color: rgba(255,255,255,.86); text-align: center; }
+.cta::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 0%, rgba(180,71,44,.55), transparent 60%),
+              radial-gradient(ellipse at 90% 100%, rgba(31,27,24,.4), transparent 55%);
+}
+.cta__interior { position: relative; }
+.cta h2 { color: var(--alb); }
+.cta p { margin: var(--sp-4) auto 0; color: rgba(255,255,255,.86); }
+.cta .grup-butoane { justify-content: center; margin-top: var(--sp-6); }
+.cta__numar {
+  display: inline-block; margin-top: var(--sp-5);
+  font-family: var(--font-titlu); font-size: clamp(1.8rem,1.3rem+2vw,2.6rem);
+  font-weight: 700; color: var(--alb); text-decoration: none; letter-spacing: .01em;
+}
+.cta__numar:hover { color: #FFD9C8; }
+
+/* --- 17. Subsol --------------------------------------------------------- */
+.subsol { background: var(--carbune); color: rgba(255,255,255,.62); padding-block: var(--sp-8) var(--sp-5); font-size: .9375rem; }
+.subsol a { color: rgba(255,255,255,.82); text-decoration: none; }
+.subsol a:hover { color: var(--alb); text-decoration: underline; }
+.subsol__grid { display: grid; gap: var(--sp-6); }
+@media (min-width: 760px)  { .subsol__grid { grid-template-columns: 1.4fr 1fr 1fr; gap: var(--sp-7); } }
+.subsol h4 { color: var(--alb); font-family: var(--font-text); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: var(--sp-4); }
+.subsol__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+.subsol .sigla__mare { color: var(--alb); }
+.subsol .sigla__mic { color: rgba(255,255,255,.5); }
+.subsol__descriere { margin-top: var(--sp-4); max-width: 34ch; }
+.subsol__jos {
+  margin-top: var(--sp-7); padding-top: var(--sp-5);
+  border-top: 1px solid rgba(255,255,255,.12);
+  display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: space-between;
+  font-size: .8438rem; color: rgba(255,255,255,.45);
+}
+
+/* --- 18. Bară mobilă de acțiune ----------------------------------------- */
+.bara-actiune {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  display: none; gap: 1px;
+  background: rgba(107,91,78,.2);
+  box-shadow: 0 -4px 20px rgba(31,27,24,.16);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bara-actiune a {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: 1rem .5rem; text-decoration: none; font-weight: 700; font-size: .9375rem;
+}
+.bara-actiune__suna { background: var(--caramiziu); color: var(--alb); }
+.bara-actiune__wa { background: #25D366; color: #04310F; }
+.bara-actiune svg { width: 1.15em; height: 1.15em; }
+@media (max-width: 899px) {
+  .bara-actiune { display: flex; }
+  body { padding-bottom: 60px; }
+}
+
+/* --- 19. Animație de apariție ------------------------------------------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 620ms ease, transform 620ms cubic-bezier(.2,.7,.3,1); }
+.reveal.este-vizibil { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn:hover, .card:hover, .facilitate:hover { transform: none; }
+  .card__media img, .galerie__item img { transition: none; }
+}
+
+/* --- 21. <picture> ca înveliș ------------------------------------------- */
+/* <picture> este doar un container pentru <source>; trebuie să preia
+   dimensiunile părintelui, altfel object-fit de pe <img> nu are efect. */
+.hero__media picture,
+.card__media picture,
+.galerie__item picture { display: block; width: 100%; height: 100%; }
+
+.duo__media picture { display: block; width: 100%; }
+.duo__media picture img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.duo__media--stivuit picture img { border-radius: var(--raza-m); box-shadow: var(--umbra-m); }
+
+/* --- 20. Utilitare ------------------------------------------------------ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.sari-la-continut {
+  position: absolute; left: var(--sp-4); top: -100px; z-index: 300;
+  background: var(--caramiziu); color: var(--alb);
+  padding: .75rem 1.25rem; border-radius: 0 0 var(--raza-s) var(--raza-s);
+  text-decoration: none; font-weight: 600;
+  transition: top var(--tranzitie);
+}
+.sari-la-continut:focus { top: 0; }
+.text-centrat { text-align: center; }
+.mt-6 { margin-top: var(--sp-6); }
